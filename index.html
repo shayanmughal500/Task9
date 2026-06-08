@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration System</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── PAGE WRAPPER ── -->
+  <div class="page-wrapper">
+
+    <!-- ── HEADER ── -->
+    <header class="site-header">
+      <div class="container">
+        <div class="header-inner d-flex align-items-center justify-content-between">
+          <div class="brand d-flex align-items-center gap-3">
+            <div class="brand-icon">
+              <i class="bi bi-mortarboard-fill"></i>
+            </div>
+            <div>
+              <div class="brand-name">EduRegister</div>
+              <div class="brand-tagline">Student Registration System</div>
+            </div>
+          </div>
+          <div class="header-meta d-none d-md-flex align-items-center gap-3">
+            <div class="stat-chip" id="headerCount">
+              <i class="bi bi-people-fill"></i>
+              <span id="totalCount">0</span> Students
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── HERO BANNER ── -->
+    <section class="page-hero">
+      <div class="hero-bg-shape hero-bg-shape-1"></div>
+      <div class="hero-bg-shape hero-bg-shape-2"></div>
+      <div class="container position-relative">
+        <div class="hero-inner">
+          <div class="hero-text">
+            <span class="hero-badge"><i class="bi bi-stars"></i> Enrollment Portal</span>
+            <h1 class="hero-title">Manage Student Records with Ease</h1>
+            <p class="hero-desc">Register new students, update details, search records, and keep everything organized — all in your browser.</p>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat-card">
+              <div class="hero-stat-icon"><i class="bi bi-people-fill"></i></div>
+              <div class="hero-stat-info">
+                <span class="hero-stat-value" id="heroCount">0</span>
+                <span class="hero-stat-label">Registered</span>
+              </div>
+            </div>
+            <div class="hero-stat-card">
+              <div class="hero-stat-icon hero-stat-icon-courses"><i class="bi bi-book-fill"></i></div>
+              <div class="hero-stat-info">
+                <span class="hero-stat-value">8</span>
+                <span class="hero-stat-label">Courses</span>
+              </div>
+            </div>
+            <div class="hero-stat-card d-md-none">
+              <div class="hero-stat-icon hero-stat-icon-mobile"><i class="bi bi-shield-check"></i></div>
+              <div class="hero-stat-info">
+                <span class="hero-stat-value">Auto</span>
+                <span class="hero-stat-label">Saved</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="main-content">
+      <div class="container">
+
+        <!-- ── FORM SECTION ── -->
+        <section class="form-section">
+          <div class="form-card">
+
+            <!-- Card header -->
+            <div class="form-card-header">
+              <div class="form-card-title">
+                <div class="title-icon" id="formTitleIcon">
+                  <i class="bi bi-person-plus-fill"></i>
+                </div>
+                <div>
+                  <h2 id="formTitle">Register New Student</h2>
+                  <p id="formSubtitle">Fill in the details below to add a student record</p>
+                </div>
+              </div>
+              <button class="btn-cancel d-none" id="cancelEditBtn" onclick="cancelEdit()">
+                <i class="bi bi-x-lg"></i> Cancel
+              </button>
+            </div>
+
+            <!-- Form -->
+            <form id="registrationForm" novalidate>
+              <div class="row g-4">
+
+                <!-- Full Name -->
+                <div class="col-md-6">
+                  <div class="field-group" id="fg-name">
+                    <label class="field-label" for="fullName">
+                      <i class="bi bi-person"></i> Full Name
+                    </label>
+                    <input
+                      type="text"
+                      id="fullName"
+                      class="field-input"
+                      placeholder="e.g. Ahmad Raza Khan"
+                      autocomplete="off"
+                    />
+                    <span class="field-error" id="err-name"></span>
+                    <span class="field-hint">Minimum 3 characters, letters only</span>
+                  </div>
+                </div>
+
+                <!-- Email -->
+                <div class="col-md-6">
+                  <div class="field-group" id="fg-email">
+                    <label class="field-label" for="email">
+                      <i class="bi bi-envelope"></i> Email Address
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      class="field-input"
+                      placeholder="e.g. ahmad@example.com"
+                      autocomplete="off"
+                    />
+                    <span class="field-error" id="err-email"></span>
+                    <span class="field-hint">Must be a valid email format</span>
+                  </div>
+                </div>
+
+                <!-- Phone Number -->
+                <div class="col-md-6">
+                  <div class="field-group" id="fg-phone">
+                    <label class="field-label" for="phone">
+                      <i class="bi bi-telephone"></i> Phone Number
+                    </label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      class="field-input"
+                      placeholder="e.g. 03001234567"
+                      autocomplete="off"
+                    />
+                    <span class="field-error" id="err-phone"></span>
+                    <span class="field-hint">10–15 digits, may start with +</span>
+                  </div>
+                </div>
+
+                <!-- Course Name -->
+                <div class="col-md-6">
+                  <div class="field-group" id="fg-course">
+                    <label class="field-label" for="course">
+                      <i class="bi bi-book"></i> Course Name
+                    </label>
+                    <div class="select-wrap">
+                      <select id="course" class="field-input field-select">
+                        <option value="">— Select a course —</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Mobile App Development">Mobile App Development</option>
+                        <option value="Data Science & AI">Data Science &amp; AI</option>
+                        <option value="Cybersecurity">Cybersecurity</option>
+                        <option value="Cloud Computing">Cloud Computing</option>
+                        <option value="UI/UX Design">UI/UX Design</option>
+                        <option value="DevOps Engineering">DevOps Engineering</option>
+                        <option value="Blockchain Development">Blockchain Development</option>
+                      </select>
+                      <i class="bi bi-chevron-down select-arrow"></i>
+                    </div>
+                    <span class="field-error" id="err-course"></span>
+                    <span class="field-hint">Choose the student's enrolled course</span>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Submit -->
+              <div class="form-actions mt-4">
+                <button type="submit" class="btn-submit" id="submitBtn">
+                  <span class="btn-submit-inner">
+                    <i class="bi bi-person-check-fill" id="submitIcon"></i>
+                    <span id="submitText">Register Student</span>
+                  </span>
+                  <div class="btn-submit-shine"></div>
+                </button>
+                <button type="button" class="btn-reset" onclick="handleReset()">
+                  <i class="bi bi-arrow-counterclockwise"></i> Reset
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </section>
+
+        <!-- ── TOAST NOTIFICATION ── -->
+        <div class="toast-container" id="toastContainer"></div>
+
+        <!-- ── TABLE SECTION ── -->
+        <section class="table-section" id="tableSection">
+
+          <!-- Table header -->
+          <div class="table-header-bar">
+            <div class="table-title-wrap">
+              <h3 class="table-section-title">
+                <i class="bi bi-table"></i> Registered Students
+              </h3>
+              <div class="record-badge" id="recordBadge">0 records</div>
+            </div>
+            <div class="table-actions-bar d-flex gap-2 align-items-center">
+              <div class="search-wrap">
+                <i class="bi bi-search search-icon"></i>
+                <input
+                  type="text"
+                  id="searchInput"
+                  class="search-input"
+                  placeholder="Search students…"
+                  oninput="filterTable()"
+                />
+              </div>
+              <button class="btn-clear-all" id="clearAllBtn" onclick="clearAllRecords()" title="Clear all records">
+                <i class="bi bi-trash3"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty state -->
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">
+              <i class="bi bi-person-x"></i>
+            </div>
+            <h4>No students registered yet</h4>
+            <p>Fill in the form above to add your first student record.</p>
+          </div>
+
+          <!-- Table wrapper -->
+          <div class="table-wrap" id="tableWrap" style="display:none;">
+            <table class="students-table" id="studentsTable">
+              <thead>
+                <tr>
+                  <th class="th-num">#</th>
+                  <th class="sortable" data-col="name" onclick="sortTable('name')">
+                    Full Name <i class="bi bi-arrow-down-up sort-icon"></i>
+                  </th>
+                  <th class="sortable" data-col="email" onclick="sortTable('email')">
+                    Email <i class="bi bi-arrow-down-up sort-icon"></i>
+                  </th>
+                  <th>Phone</th>
+                  <th class="sortable" data-col="course" onclick="sortTable('course')">
+                    Course <i class="bi bi-arrow-down-up sort-icon"></i>
+                  </th>
+                  <th class="th-date">Registered</th>
+                  <th class="th-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody">
+                <!-- rows injected by JS -->
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ── FOOTER ── -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <span class="footer-copy">&copy; 2026 EduRegister &mdash; Student Registration System</span>
+          <span class="footer-tech">Built with HTML &bull; CSS &bull; Bootstrap &bull; JavaScript</span>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /page-wrapper -->
+
+  <!-- Delete Confirmation Modal -->
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-box">
+      <div class="confirm-icon">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+      </div>
+      <h4>Delete Record?</h4>
+      <p>This action cannot be undone. The student record will be permanently removed.</p>
+      <div class="confirm-actions">
+        <button class="btn-confirm-cancel" onclick="closeConfirm()">Cancel</button>
+        <button class="btn-confirm-delete" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
